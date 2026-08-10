@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product — Fount &amp; Co.</title>
+
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================= NAVBAR ============================= -->
+<nav class="navbar navbar-expand-lg notion-navbar sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <span class="brand-mark">F</span>
+      <span class="brand-word">Fount &amp; Co.</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navContent">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html#shop">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+        <a href="cart.html" class="nav-icon-btn" aria-label="Cart">🛍 <span>Cart · <span data-cart-count>0</span></span></a>
+        <a href="index.html#shop" class="btn-notion-dark">Continue shopping</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="container pt-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb pd-breadcrumb">
+      <li class="breadcrumb-item"><a href="index.html">Shop</a></li>
+      <li class="breadcrumb-item"><a href="index.html#shop" id="crumbCategory">Category</a></li>
+      <li class="breadcrumb-item active" id="crumbTitle" aria-current="page">Product</li>
+    </ol>
+  </nav>
+</div>
+
+<!-- ==================== NOT FOUND STATE ==================== -->
+<div class="container py-5" id="notFoundState" style="display:none;">
+  <div class="text-center py-5">
+    <h2>Product not found</h2>
+    <p class="text-muted">We couldn't find the item you were looking for.</p>
+    <a href="index.html#shop" class="btn-notion-dark">Back to shop</a>
+  </div>
+</div>
+
+<!-- ==================== PRODUCT DETAIL ==================== -->
+<main class="container py-4" id="productDetail">
+  <div class="row g-5">
+
+    <div class="col-lg-6">
+      <div class="pd-thumb" id="pdThumb">
+        <span class="badge-tag" id="pdBadge"></span>
+        <span class="pd-emoji" id="pdEmoji"></span>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="product-cat" id="pdCategory"></div>
+      <h1 class="pd-title" id="pdTitle"></h1>
+      <div class="pd-price" id="pdPrice"></div>
+
+      <p class="pd-longdesc" id="pdLongDesc"></p>
+
+      <div class="pd-meta-row">
+        <span class="pd-meta-label">Material</span>
+        <span class="pd-meta-value" id="pdMaterial"></span>
+      </div>
+
+      <ul class="pd-specs" id="pdSpecs"></ul>
+
+      <div class="pd-purchase-row">
+        <div class="qty-stepper">
+          <button type="button" id="qtyMinus" aria-label="Decrease quantity">−</button>
+          <input type="number" id="pdQty" value="1" min="1" aria-label="Quantity">
+          <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+        </div>
+        <button type="button" id="pdAddBtn" class="btn-notion-dark btn-lg-add">Add to cart</button>
+      </div>
+
+      <p class="pd-shipping-note">Free shipping on orders over $75 · Ships in 2–3 business days</p>
+    </div>
+
+  </div>
+
+  <!-- ==================== RELATED PRODUCTS ==================== -->
+  <section class="related-section mt-5 pt-4">
+    <h2 class="mb-4">You might also like</h2>
+    <div class="row g-4" id="relatedGrid"></div>
+  </section>
+</main>
+
+<!-- ============================= FOOTER ============================== -->
+<footer class="notion-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 Fount &amp; Co. All rights reserved.</span>
+      <span>Made with care, for makers.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="products-data.js"></script>
+<script src="cart.js"></script>
+<script src="product.js"></script>
+</body>
+</html>

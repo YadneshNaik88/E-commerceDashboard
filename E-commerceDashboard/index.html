@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fount &amp; Co. — Workspace goods, thoughtfully made</title>
+
+<!-- Satoshi font (Fontshare) -->
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,800&display=swap" rel="stylesheet">
+
+<!-- Bootstrap 5 -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Custom styles -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================= NAVBAR ============================= -->
+<nav class="navbar navbar-expand-lg notion-navbar sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <span class="brand-mark">F</span>
+      <span class="brand-word">Fount &amp; Co.</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navContent">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link active" href="index.html#shop">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#shop" data-nav-category="Desk tools">Desk</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#shop" data-nav-category="Paper & refills">Paper</a></li>
+        <li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li>
+        <li class="nav-item"><a class="nav-link" href="#footerAbout">About</a></li>
+      </ul>
+
+      <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+        <a href="cart.html" class="nav-icon-btn" aria-label="Cart">🛍 <span>Cart · <span data-cart-count>0</span></span></a>
+        <a href="index.html#shop" class="btn-notion-dark">Shop now</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================== HERO =============================== -->
+<header class="hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <span class="eyebrow">✦ New season, back in stock</span>
+        <h1>Workspace goods that work for you.</h1>
+        <p class="lead-copy">
+          Considered notebooks, desk tools and paper — designed for people who
+          think, plan and build for a living. Simple objects, made well.
+        </p>
+
+        <form class="hero-search" role="search" id="searchForm">
+          <input type="search" id="searchInput" placeholder="Search notebooks, desk mats, pens…" aria-label="Search products">
+          <button type="submit" class="btn-notion-dark">Search</button>
+        </form>
+
+        <div class="hero-stats">
+          <div>
+            <div class="stat-num">9</div>
+            <div class="stat-label">Studio-made goods</div>
+          </div>
+          <div>
+            <div class="stat-num">40k</div>
+            <div class="stat-label">Happy desks</div>
+          </div>
+          <div>
+            <div class="stat-num">4.9★</div>
+            <div class="stat-label">Average rating</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ========================= SHOP: 3 / 9 GRID ========================= -->
+<main class="shop-section" id="shop">
+  <div class="container">
+    <div class="shop-heading">
+      <h2>Shop all goods</h2>
+      <span class="result-count" id="resultCount">Showing 6 of 9 products</span>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- ---------- Sidebar: col-3 ---------- -->
+      <aside class="col-lg-3">
+
+        <div class="filter-card">
+          <h6>Category</h6>
+          <ul class="filter-list" id="categoryList">
+            <li data-category="All" class="active-filter">All categories <span class="count-pill">9</span></li>
+            <li data-category="Notebooks">Notebooks <span class="count-pill">1</span></li>
+            <li data-category="Desk tools">Desk tools <span class="count-pill">2</span></li>
+            <li data-category="Paper & refills">Paper &amp; refills <span class="count-pill">2</span></li>
+            <li data-category="Pens & ink">Pens &amp; ink <span class="count-pill">1</span></li>
+            <li data-category="Storage">Storage <span class="count-pill">3</span></li>
+          </ul>
+        </div>
+
+        <div class="filter-card">
+          <h6>Price</h6>
+          <input type="range" class="price-range" id="priceRange" min="10" max="200" value="200">
+          <div class="d-flex justify-content-between" style="font-size:0.8rem; color: var(--gray);">
+            <span>Up to</span>
+            <span id="priceRangeLabel">$200</span>
+          </div>
+        </div>
+
+        <div class="filter-card">
+          <h6>Material</h6>
+          <label class="filter-check"><input type="checkbox" data-material="Recycled cotton paper"> Recycled cotton paper</label>
+          <label class="filter-check"><input type="checkbox" data-material="Anodized aluminum"> Anodized aluminum</label>
+          <label class="filter-check"><input type="checkbox" data-material="Solid oak"> Solid oak</label>
+          <label class="filter-check"><input type="checkbox" data-material="Vegetable-tanned leather"> Vegetable-tanned leather</label>
+        </div>
+
+        <div class="promo-card">
+          <h6>Bundle &amp; save</h6>
+          <p>Pair any notebook with a desk tool and save 15% at checkout.</p>
+          <a href="index.html#shop">Build a bundle →</a>
+        </div>
+
+      </aside>
+
+      <!-- ---------- Product grid: col-9 ---------- -->
+      <section class="col-lg-9">
+
+        <div class="d-flex justify-content-end sort-bar mb-3">
+          <label for="sortSelect" class="visually-hidden">Sort products</label>
+          <select id="sortSelect">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to high</option>
+            <option value="price-desc">Price: High to low</option>
+            <option value="newest">Newest</option>
+          </select>
+        </div>
+
+        <div class="row g-4" id="productGrid">
+          <!-- Product cards are rendered here by script.js -->
+        </div>
+
+        <div class="text-center mt-5">
+          <button type="button" id="loadMoreBtn" class="btn-notion-dark">Load more products</button>
+        </div>
+
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- ============================= FOOTER ============================== -->
+<footer class="notion-footer" id="footerAbout">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-6 col-lg-3">
+        <a class="navbar-brand mb-2 d-inline-flex" href="index.html">
+          <span class="brand-mark">F</span>
+        </a>
+        <p style="font-size:0.85rem; color: var(--gray); max-width: 26ch;">
+          Considered tools for the way you work.
+        </p>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h6>Shop</h6>
+        <ul>
+          <li><a href="index.html#shop">Notebooks</a></li>
+          <li><a href="index.html#shop">Desk tools</a></li>
+          <li><a href="cart.html">Your cart</a></li>
+          <li><a href="checkout.html">Checkout</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h6>Support</h6>
+        <ul>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Track order</a></li>
+          <li><a href="#">Contact us</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h6>Company</h6>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Journal</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Fount &amp; Co. All rights reserved.</span>
+      <span>Made with care, for makers.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="products-data.js"></script>
+<script src="cart.js"></script>
+<script src="script.js"></script>
+<script>
+  // Category shortcuts from navbar (Desk / Paper)
+  document.querySelectorAll("[data-nav-category]").forEach(link => {
+    link.addEventListener("click", () => {
+      const cat = link.getAttribute("data-nav-category");
+      const li = document.querySelector(`[data-category="${cat}"]`);
+      if (li) li.click();
+    });
+  });
+</script>
+</body>
+</html>
